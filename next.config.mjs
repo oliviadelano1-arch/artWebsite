@@ -5,6 +5,7 @@ const nextConfig = {
   reactStrictMode: true,
   swcMinify: true,
   images: {
+    unoptimized: true,
     domains: ["avatars.githubusercontent.com", "images.unsplash.com","drive.google.com","ffrilujrbjpicovolxfj.supabase.co"],
   },
   redirects() {
