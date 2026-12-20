@@ -13,7 +13,6 @@ enum ImageCategory {
   Illustration
   Painting
   Drawing
-
 }
 
 enum ImageType {
@@ -22,12 +21,20 @@ enum ImageType {
   Hero
 }
 
+enum status {
+  for_sale
+  sold
+  pending_sale
+  not_for_sale
+}
+
 model Image {
-  id        String        @id @default(uuid()) @db.Uuid
+  id        String         @id @default(uuid()) @db.Uuid
   name      String
   category  ImageCategory?
   url       String?
   type      ImageType?
-  createdAt DateTime      @default(now())
+  price     Int?           @default(50) // or Decimal? / String? depending on how you store it
+  status    status         @default(for_sale)
+  createdAt DateTime       @default(now())
 }
-

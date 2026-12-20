@@ -21,8 +21,8 @@ export function ProgressiveBlur({
   direction = 'bottom',
   blurLayers = 8,
   className,
-  blurIntensity = 0.45,
-  darkenIntensity = 0.6,
+  blurIntensity = 0.95,
+  darkenIntensity = 0.2,
   ...props
 }: ProgressiveBlurProps) {
   const layers = Math.max(blurLayers, 2);
@@ -37,7 +37,7 @@ export function ProgressiveBlur({
       <div
         className="pointer-events-none absolute inset-0 rounded-[inherit]"
         style={{
-          background: darkGradient,
+          // background: darkGradient,
         }}
       />
       {Array.from({ length: layers }).map((_, index) => {
@@ -56,14 +56,30 @@ export function ProgressiveBlur({
           ', '
         )})`;
 
+        // return (
+        //   <motion.div
+        //     key={index}
+        //     className='pointer-events-none absolute inset-0 rounded-[inherit]'
+        //     style={{
+        //       maskImage: gradient,
+        //       WebkitMaskImage: gradient,
+        //       backdropFilter: `blur(${index * blurIntensity}px) darkGradient`,
+        //     }}
+        //     {...props}
+        //   />
+        // );
+
         return (
           <motion.div
             key={index}
-            className='pointer-events-none absolute inset-0 rounded-[inherit]'
+            className="pointer-events-none absolute inset-0 rounded-[inherit]"
             style={{
               maskImage: gradient,
               WebkitMaskImage: gradient,
+              background:
+                'linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.293))',
               backdropFilter: `blur(${index * blurIntensity}px)`,
+              WebkitBackdropFilter: `blur(${index * blurIntensity}px)`,
             }}
             {...props}
           />

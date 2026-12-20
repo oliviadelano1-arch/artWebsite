@@ -10,7 +10,12 @@ import { FeaturedWork } from "./featured-work"
 import { Hero } from "./hero"
 import { MoreWorks } from "./more-works"
 import AboutSection from "./about-section"
+import { Ingrid_Darling } from 'next/font/google';
 
+const ingridDarling = Ingrid_Darling({
+  subsets: ['latin'],
+  weight: '400',
+});
 
 
 export default function HomeClient({ hero, featured, works }: any) {
@@ -75,10 +80,10 @@ export default function HomeClient({ hero, featured, works }: any) {
 
     return (
         <>
-            <section className="relative w-full bg-white dark:bg-background pt-8  overflow-hidden">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            {/* <section className="relative w-full bg-white dark:bg-background pt-8  overflow-hidden">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> */}
                     {/* Image block */}
-                    <div className="relative z-10 w-full h-[400px] sm:h-[500px] lg:h-[600px] overflow-hidden rounded-2xl">
+                    {/* <div className="relative z-10 w-full h-[400px] sm:h-[500px] lg:h-[600px] overflow-hidden rounded-2xl">
                         <Image
                             src={heroPic}
                             alt="Hero section banner"
@@ -87,10 +92,10 @@ export default function HomeClient({ hero, featured, works }: any) {
                             sizes="(max-width: 1280px) 100vw, 1280px"
                             className="object-cover object-center"
                         />
-                    </div>
+                    </div> */}
 
                     {/* Display text positioned below the image */}
-                    <div
+                    {/* <div
                         className="
         relative z-0
         mt-2 sm:mt-2
@@ -108,8 +113,44 @@ export default function HomeClient({ hero, featured, works }: any) {
                         {brandName}
                     </div>
                 </div>
-            </section>
+            </section> */}
 
+
+<section className="relative w-full overflow-hidden bg-white pt-8 dark:bg-background">
+  <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    {/* Image block */}
+    <div className="relative z-10 h-[400px] w-full overflow-hidden rounded-2xl sm:h-[500px] lg:h-[600px]">
+      <Image
+        src={heroPic}
+        alt="Hero section banner"
+        fill
+        priority
+        sizes="(max-width: 1280px) 100vw, 1280px"
+        className="object-cover object-center"
+      />
+    </div>
+
+    {/* Display text positioned below the image */}
+    <div
+      className={`
+        ${ingridDarling.className}
+        relative z-0
+        mt-2 sm:mt-2
+        mx-auto w-full max-w-full overflow-hidden
+        bg-gradient-to-b from-foreground/20 via-foreground/10 to-transparent
+        dark:from-foreground/30 dark:via-foreground/15 dark:to-transparent
+        bg-clip-text text-transparent/30 dark:text-slate-50/30
+        leading-[1.1] sm:leading-none
+        tracking-normal pointer-events-none select-none
+        text-center px-4
+        whitespace-normal sm:whitespace-nowrap
+        text-[clamp(4.5rem,20vw,7.5rem)] sm:[font-size:clamp(5rem,11vw,14rem)]
+      `}
+    >
+      {brandName}
+    </div>
+  </div>
+</section>
 
             {/* About Section Directly Below */}
             <AboutSection artistName={brandName} />
