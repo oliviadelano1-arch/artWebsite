@@ -8,6 +8,6 @@ export default async function AdminWorksPage() {
   //   orderBy: { createdAt: "desc" },
   // });
 
-  return null
+  return null;
   // return <ManageWorksClient initialImages={images} />;
 }
