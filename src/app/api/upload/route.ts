@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { createClient } from "@supabase/supabase-js";
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.SUPABASE_SERVICE_ROLE_KEY!
+  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!
 );
 
 const BUCKET_NAME = "art-images";
@@ -23,7 +24,7 @@ export async function POST(req: Request) {
       .replace(/\.[^/.]+$/, "")
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "-");
-    const filePath = `works/${Date.now()}-${safeName}.${ext}`;
+    const filePath = `${Date.now()}-${safeName}.${ext}`;
 
     const arrayBuffer = await file.arrayBuffer();
     const buffer = Buffer.from(arrayBuffer);
@@ -48,6 +49,11 @@ export async function POST(req: Request) {
     const { data } = supabase.storage
       .from(BUCKET_NAME)
       .getPublicUrl(filePath);
+
+    // Revalidate the pages that display these images
+    revalidatePath("/");
+    revalidatePath("/works");
+    revalidatePath("/admin/works");
 
     return NextResponse.json({
       success: true,

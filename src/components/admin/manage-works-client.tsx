@@ -8,11 +8,9 @@ import { Input } from "@/registry/new-york/ui/textfield";
 import { Label } from "@/registry/new-york/ui/field";
 // import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Card, CardContent, CardHeader, CardTitle } from "../card";
-import {
-  bulkCreateImages,
-  updateImage,
-  deleteImage,
-} from "../../../action/manage-images";
+import { bulkCreateImages } from "../../../action/bulk-create-images";
+import { updateImage } from "../../../action/update-image";
+import { deleteImage } from "../../../action/delete-image";
 
 type ImageCategory = "Illustration" | "Painting" | "Drawing";
 type ImageType = "Featured" | "Works" | "Hero";
