@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { Homemade_Apple } from "next/font/google"
+import { Ingrid_Darling } from "next/font/google"
 import Image from "next/image"
 import Link from "next/link"
 import { AnimatePresence, motion } from "framer-motion"
@@ -12,18 +12,9 @@ import { FlipReveal, FlipRevealItem } from "./ui/flip-reveal"
 import { ToggleGroup, ToggleGroupItem } from "./ui/toggle-group"
 import { WorkCard } from "./work-card"
 
-
-import { Ingrid_Darling } from 'next/font/google';
-
 const ingridDarling = Ingrid_Darling({
-  subsets: ['latin'],
-  weight: '400', // Ingrid Darling only comes in weight 400
-});
-
-
-const homemadeApple = Homemade_Apple({
   subsets: ["latin"],
-  weight: "400", // Homemade Apple only comes in weight 400
+  weight: "400",
 })
 
 const DEFAULT_PRICE = 50
@@ -52,20 +43,21 @@ const ImageModal = ({ item, onClose }: any) => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-3 backdrop-blur-sm sm:p-4 dark:bg-black/95"
       onClick={onClose}
     >
       <motion.div
-        initial={{ scale: 0.9, y: 20 }}
+        initial={{ scale: 0.92, y: 16 }}
         animate={{ scale: 1, y: 0 }}
-        exit={{ scale: 0.9, y: 20 }}
-        className="relative h-[90vh] w-full max-w-4xl p-4"
+        exit={{ scale: 0.92, y: 16 }}
+        className="relative h-[80vh] w-full max-w-4xl sm:h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
         <Image
           src={item.url}
           alt={item.name || item.title}
           fill
+          unoptimized
           className="rounded-lg object-contain"
           sizes="100vw"
         />
@@ -73,10 +65,10 @@ const ImageModal = ({ item, onClose }: any) => {
 
       <button
         onClick={onClose}
-        className="absolute right-4 top-4 text-white/80 transition-colors hover:text-white"
+        className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-black/60 text-white transition-colors hover:bg-black/90"
         aria-label="Close image view"
       >
-        <X size={24} />
+        <X size={22} />
       </button>
     </motion.div>
   )
@@ -131,7 +123,7 @@ export function WorksContent({ works, payment }: any) {
 
   if (isCheckout) {
     return (
-      <main className="min-h-screen bg-white py-6 md:py-12">
+      <main className="min-h-screen bg-white py-6 text-zinc-900 transition-colors md:py-12 dark:bg-zinc-950 dark:text-zinc-50">
         <Checkout
           items={cart}
           onRemoveItem={removeCartItem}
@@ -146,12 +138,12 @@ export function WorksContent({ works, payment }: any) {
   }
 
   return (
-    <main className="min-h-screen bg-white px-4 py-8 pb-28 md:py-16">
+    <main className="min-h-screen bg-white px-3 py-6 pb-28 text-zinc-900 transition-colors sm:px-4 sm:py-8 md:py-16 dark:bg-zinc-950 dark:text-zinc-50">
       <div className="mx-auto max-w-6xl">
         <motion.div initial="hidden" animate="visible" variants={fadeInUp}>
           <Link
             href="/"
-            className="mb-8 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+            className="mb-6 inline-flex items-center gap-2 text-sm text-zinc-500 transition-colors hover:text-zinc-900 sm:mb-8 dark:text-zinc-400 dark:hover:text-zinc-100"
           >
             <ArrowLeft className="size-4" />
             Back to Home
@@ -159,69 +151,66 @@ export function WorksContent({ works, payment }: any) {
         </motion.div>
 
         <motion.div
-          className="mb-12 text-center"
+          className="mb-8 text-center sm:mb-12"
           initial="hidden"
           animate="visible"
           variants={fadeInUp}
         >
-          {/* <h1
-            className={`${homemadeApple.className} text-4xl tracking-tight text-foreground sm:text-5xl md:text-6xl`}
+          <h1
+            className={`${ingridDarling.className} text-6xl tracking-normal text-zinc-900 sm:text-8xl md:text-9xl dark:text-zinc-50`}
           >
             Gallery
-          </h1> */}
-
-         <h1
-  className={`${ingridDarling.className} text-7xl tracking-normal text-foreground sm:text-8xl md:text-9xl`}
->
-  Gallery
-</h1>
-          <p className="mt-3 text-sm text-muted-foreground sm:text-base">
+          </h1>
+          <p className="mt-2 px-2 text-xs text-zinc-500 sm:mt-3 sm:text-base dark:text-zinc-400">
             Select available pieces to purchase · USA &amp; Venmo only ·
             Shipping included
           </p>
         </motion.div>
 
+        {/* Scrollable filter bar on narrow phones */}
         <motion.div
-          className="mb-10 flex justify-center"
+          className="mb-6 flex justify-center sm:mb-10"
           initial="hidden"
           animate="visible"
           variants={fadeInUp}
         >
-          <ToggleGroup
-            type="single"
-            className="rounded-full border bg-background p-1"
-            value={key}
-            onValueChange={(e) => e && setKey(e)}
-          >
-            <ToggleGroupItem
-              value="all"
-              className="rounded-full px-4 text-xs sm:px-6 sm:text-sm"
+          <div className="max-w-full overflow-x-auto pb-1">
+            <ToggleGroup
+              type="single"
+              className="w-max rounded-full border border-zinc-200 bg-zinc-50 p-1 dark:border-zinc-800 dark:bg-zinc-900"
+              value={key}
+              onValueChange={(e) => e && setKey(e)}
             >
-              All
-            </ToggleGroupItem>
-            <ToggleGroupItem
-              value="Illustration"
-              className="rounded-full px-4 text-xs sm:px-6 sm:text-sm"
-            >
-              Illustration
-            </ToggleGroupItem>
-            <ToggleGroupItem
-              value="Painting"
-              className="rounded-full px-4 text-xs sm:px-6 sm:text-sm"
-            >
-              Watercolor
-            </ToggleGroupItem>
-            <ToggleGroupItem
-              value="Drawing"
-              className="rounded-full px-4 text-xs sm:px-6 sm:text-sm"
-            >
-              Drawing
-            </ToggleGroupItem>
-          </ToggleGroup>
+              <ToggleGroupItem
+                value="all"
+                className="whitespace-nowrap rounded-full px-3.5 text-xs text-zinc-600 data-[state=on]:bg-white data-[state=on]:text-zinc-900 data-[state=on]:shadow-sm sm:px-6 sm:text-sm dark:text-zinc-400 dark:data-[state=on]:bg-zinc-800 dark:data-[state=on]:text-zinc-50"
+              >
+                All
+              </ToggleGroupItem>
+              <ToggleGroupItem
+                value="Illustration"
+                className="whitespace-nowrap rounded-full px-3.5 text-xs text-zinc-600 data-[state=on]:bg-white data-[state=on]:text-zinc-900 data-[state=on]:shadow-sm sm:px-6 sm:text-sm dark:text-zinc-400 dark:data-[state=on]:bg-zinc-800 dark:data-[state=on]:text-zinc-50"
+              >
+                Illustration
+              </ToggleGroupItem>
+              <ToggleGroupItem
+                value="Painting"
+                className="whitespace-nowrap rounded-full px-3.5 text-xs text-zinc-600 data-[state=on]:bg-white data-[state=on]:text-zinc-900 data-[state=on]:shadow-sm sm:px-6 sm:text-sm dark:text-zinc-400 dark:data-[state=on]:bg-zinc-800 dark:data-[state=on]:text-zinc-50"
+              >
+                Watercolor
+              </ToggleGroupItem>
+              <ToggleGroupItem
+                value="Drawing"
+                className="whitespace-nowrap rounded-full px-3.5 text-xs text-zinc-600 data-[state=on]:bg-white data-[state=on]:text-zinc-900 data-[state=on]:shadow-sm sm:px-6 sm:text-sm dark:text-zinc-400 dark:data-[state=on]:bg-zinc-800 dark:data-[state=on]:text-zinc-50"
+              >
+                Drawing
+              </ToggleGroupItem>
+            </ToggleGroup>
+          </div>
         </motion.div>
 
         <FlipReveal
-          className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:gap-6"
+          className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-4 md:gap-6"
           keys={[key]}
           showClass="flex"
           hideClass="hidden"
@@ -253,36 +242,38 @@ export function WorksContent({ works, payment }: any) {
       {/* Floating Checkout Bar */}
       <AnimatePresence>
         {cart.length > 0 && (
-          <motion.div
-            initial={{ y: 100, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: 100, opacity: 0 }}
-            className="fixed bottom-6 left-1/2 z-40 w-[calc(100%-2rem)] max-w-md -translate-x-1/2"
-          >
-            <div className="flex items-center justify-between gap-4 rounded-full bg-zinc-900 px-5 py-3 text-white shadow-xl">
-              <div className="flex items-center gap-3">
-                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-white/15">
-                  <ShoppingBag className="h-4 w-4" />
+          <div className="pointer-events-none fixed inset-x-0 bottom-4 z-40 flex justify-center px-3 sm:bottom-6 sm:px-4">
+            <motion.div
+              initial={{ y: 100, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: 100, opacity: 0 }}
+              className="pointer-events-auto w-full max-w-md"
+            >
+              <div className="flex items-center justify-between gap-3 rounded-full border border-zinc-800 bg-zinc-900 px-4 py-2.5 text-white shadow-xl sm:gap-4 sm:px-5 sm:py-3 dark:border-zinc-200 dark:bg-zinc-100 dark:text-zinc-950">
+                <div className="flex items-center gap-2.5 sm:gap-3">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/15 dark:bg-zinc-900/10">
+                    <ShoppingBag className="h-4 w-4" />
+                  </div>
+                  <div className="text-xs leading-tight sm:text-sm">
+                    <p className="font-semibold">
+                      {cart.length} {cart.length === 1 ? "item" : "items"}{" "}
+                      selected
+                    </p>
+                    <p className="text-[11px] text-zinc-300 sm:text-xs dark:text-zinc-600">
+                      Total: ${cartTotal.toFixed(2)}
+                    </p>
+                  </div>
                 </div>
-                <div className="text-sm leading-tight">
-                  <p className="font-semibold">
-                    {cart.length} {cart.length === 1 ? "item" : "items"}{" "}
-                    selected
-                  </p>
-                  <p className="text-xs text-zinc-300">
-                    Total: ${cartTotal.toFixed(2)}
-                  </p>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsCheckout(true)}
+                  className="shrink-0 rounded-full bg-white px-4 py-2 text-xs font-semibold text-zinc-900 transition-transform active:scale-95 sm:px-5 sm:hover:scale-105 dark:bg-zinc-950 dark:text-white"
+                >
+                  Checkout
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={() => setIsCheckout(true)}
-                className="rounded-full bg-white px-5 py-2 text-xs font-semibold text-zinc-900 transition-transform hover:scale-105 active:scale-95"
-              >
-                Checkout
-              </button>
-            </div>
-          </motion.div>
+            </motion.div>
+          </div>
         )}
       </AnimatePresence>
 
